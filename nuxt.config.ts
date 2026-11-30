@@ -62,6 +62,10 @@ export default defineNuxtConfig({
       // where the browser loads CMS images from (the API address or a CDN in front of it):
       // NUXT_PUBLIC_CMS_MEDIA_BASE
       cmsMediaBase: '',
+      // Plerdy heatmaps: the two numbers of its snippet (`_suid` and `_site_hash_code`), from
+      // NUXT_PUBLIC_PLERDY_SUID and NUXT_PUBLIC_PLERDY_HASH. Loaded only after "Accept" in the cookie banner
+      // (plugins/plerdy.client.ts); either one empty = Plerdy off
+      plerdy: { suid: '', hash: '' },
       SITE_URL: 'https://andriichebotaru.com'
     }
   },

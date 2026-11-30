@@ -6,7 +6,7 @@
  * (LCP / TBT / PageSpeed).
  * Requires NUXT_PUBLIC_GTAG_ID and gtag.initMode: 'manual' in nuxt.config.
  */
-import { readStoredConsent, useCookieConsent } from "~/composables/useCookieConsent"
+import { useCookieConsent } from "~/composables/useCookieConsent"
 import { isNewsletterPath, pageViewWithoutQuery } from "~/utils/newsletter"
 
 export default defineNuxtPlugin((nuxtApp) => {
@@ -14,7 +14,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   if (!id) return
 
   const { gtag, initialize, disableAnalytics, enableAnalytics } = useGtag()
-  const { choice, bannerOpen } = useCookieConsent()
+  const { choice, readConsent } = useCookieConsent()
   const interactionEvents = [
     "pointerdown",
     "keydown",
@@ -99,9 +99,9 @@ export default defineNuxtPlugin((nuxtApp) => {
   // after hydration: the server-rendered page never depends on the answer
   nuxtApp.hook("app:mounted", () => {
     prepareNewsletterPageView()
-    choice.value = readStoredConsent()
+    // reads the stored answer (once per visit, shared with the Plerdy plugin) and opens the banner when there is none
+    readConsent()
     if (choice.value === "granted") loadWhenIdle()
-    else bannerOpen.value = choice.value === null
 
     watch(choice, (value, previous) => {
       // "Accept" was a click, so no need to wait for another interaction
