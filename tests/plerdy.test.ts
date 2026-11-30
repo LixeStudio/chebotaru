@@ -29,3 +29,12 @@ test("only cookies with Plerdy in the name are removed when consent is withdrawn
     assert.equal(isPlerdyCookieName("_ga"), false);
     assert.equal(isPlerdyCookieName("chebotaru-cookie-consent"), false);
 });
+
+test("the marker in the page head holds the snippet but is never run", async () => {
+    const { plerdySnippet, PLERDY_SCRIPT } = await import("../utils/plerdy.ts");
+    const text = plerdySnippet({ suid: 83575, hash: HASH });
+    assert.ok(text.includes(`w._site_hash_code="${HASH}"`));
+    assert.ok(text.includes("w._suid=83575;"));
+    assert.ok(text.includes(PLERDY_SCRIPT));
+    assert.ok(!text.includes("</script"), "the text must not be able to close its own tag");
+});

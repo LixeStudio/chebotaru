@@ -20,3 +20,25 @@ export function parsePlerdyConfig(raw: { suid?: unknown; hash?: unknown } | null
 
 /** A cookie that Plerdy set (the names are not documented, so by name): removed when consent is withdrawn. */
 export const isPlerdyCookieName = (name: string) => /plerdy/i.test(name);
+
+/**
+ * The snippet exactly as Plerdy hands it out, for a marker in the page head: a `text/plain` script, which a browser
+ * never runs, so nothing is loaded and no consent is bypassed. Plerdy's "Check installation" reads the page source and
+ * looks for its code there; the real tracker is started by plugins/plerdy.client.ts, only after "Accept".
+ */
+export function plerdySnippet(config: PlerdyConfig): string {
+    return [
+        "(function(w,d){",
+        "  if(w.__plerdyCode)return;",
+        "  w.__plerdyCode=1;",
+        '  w._protocol=w.location.protocol=="https:"?"https://":"http://";',
+        `  w._site_hash_code="${config.hash}";`,
+        `  w._suid=${config.suid};`,
+        '  var s=d.createElement("script");',
+        "  s.async=true;",
+        '  s.referrerPolicy="strict-origin-when-cross-origin";',
+        `  s.src="${PLERDY_SCRIPT}?v="+Math.random();`,
+        "  d.head.appendChild(s);",
+        "})(window,document);",
+    ].join("\n");
+}
