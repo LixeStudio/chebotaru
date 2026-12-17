@@ -5,8 +5,16 @@
 
 export type ContactEventName = "contact_telegram" | "contact_whatsapp" | "contact_email" | "contact_instagram";
 
+/**
+ * A messenger chosen in the request popup of a painting ("Buy" / "Commission a similar piece"): which messenger,
+ * and, through the page address, about which painting. The contact_* events cannot tell that alone, because the same
+ * links sit in the header and the footer of every page.
+ */
+export type LeadEventName = "lead_telegram" | "lead_whatsapp" | "lead_email" | "lead_instagram";
+
 export type AnalyticsEventName =
     | ContactEventName
+    | LeadEventName
     | "request_buy"
     | "request_similar"
     | "request_contact"
@@ -27,4 +35,9 @@ export function contactEvent(href: string): ContactEventName | null {
         if (pattern.test(address)) return name;
     }
     return null;
+}
+
+/** The lead event that goes with a contact event, for a click in the request popup. */
+export function leadEvent(contact: ContactEventName): LeadEventName {
+    return contact.replace(/^contact_/, "lead_") as LeadEventName;
 }

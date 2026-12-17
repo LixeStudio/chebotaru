@@ -1,7 +1,7 @@
 // Unit tests (npm test): which links count as a contact click (utils/analytics-events.ts).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { contactEvent } from "../utils/analytics-events.ts";
+import { contactEvent, leadEvent } from "../utils/analytics-events.ts";
 
 test("the four contact links of the site get their own event", () => {
     assert.equal(contactEvent("https://t.me/andriichebotaru"), "contact_telegram");
@@ -31,4 +31,11 @@ test("other links, look-alike hosts and empty values are not contact clicks", ()
     ]) {
         assert.equal(contactEvent(href), null, href);
     }
+});
+
+test("a messenger chosen in the request popup gets its lead event", () => {
+    assert.equal(leadEvent("contact_telegram"), "lead_telegram");
+    assert.equal(leadEvent("contact_whatsapp"), "lead_whatsapp");
+    assert.equal(leadEvent("contact_email"), "lead_email");
+    assert.equal(leadEvent("contact_instagram"), "lead_instagram");
 });
