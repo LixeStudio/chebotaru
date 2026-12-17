@@ -57,7 +57,7 @@
     },
     "cookieConsent": {
         "title": "Cookie settings",
-        "text": "With your permission, we use Google Analytics cookies to understand how visitors use the site. If you decline, they are not set.",
+        "text": "With your permission, we use Google Analytics and Plerdy cookies to understand how visitors use the site. If you decline, they are not set.",
         "policy": "Privacy Policy",
         "accept": "Accept",
         "decline": "Decline"
@@ -562,7 +562,7 @@
         },
         "privacy": {
             "title": "Privacy Policy",
-            "updated": "Last updated: October 25, 2026",
+            "updated": "Last updated: November 30, 2026",
             "intro": "This Privacy Policy explains how Andrii Chebotaru (referred to as “we” or “us”) collects and uses your personal information when you visit https://andriichebotaru.com and when you subscribe to email updates through it.",
             "sections": {
                 "s01": {
@@ -621,7 +621,8 @@
                         "p1": "We use Cloudflare Web Analytics to count visits. It does not use cookies or similar storage on your device and does not identify you: we only see aggregated figures such as page views, referring websites, countries, device types, and page loading speed.",
                         "p2": "With your consent, we also use Google Analytics 4, provided by Google Ireland Limited and Google LLC, to understand how visitors use the site: which pages are viewed, how visitors arrived, approximate location (country and city), device and browser type, and how long a visit lasts. Google Analytics 4 does not log or store IP addresses. Google may process this data outside the EEA, including in the United States, under appropriate safeguards such as the EU–U.S. Data Privacy Framework.",
                         "p3": "Google Analytics is loaded only after you click “Accept” in the cookie banner. It then sets the cookies _ga and _ga_* on our domain, which store a random identifier and expire after up to 2 years. Analytics data is kept by Google for up to 14 months. If you click “Decline”, Google Analytics is not loaded at all and these cookies are not set.",
-                        "p4": "Your answer is saved in your browser’s local storage for 12 months, so that we do not ask again on every visit. You can change it at any time with the “Cookie settings” link at the bottom of every page; if you withdraw consent, we stop Google Analytics and delete its cookies from your browser. The site does not use advertising cookies."
+                        "p4": "With your consent, we also use Plerdy (plerdy.com), a service that shows us where visitors click, how far they scroll and how they use forms and other elements on our pages, so that we can make them clearer. Plerdy is loaded only after you click “Accept”, like Google Analytics, and may set its own cookies in your browser. We do not load it on the subscription pages (the pages opened from the links in our emails). How Plerdy processes data is described in its own privacy policy on plerdy.com. If you click “Decline”, Plerdy is not loaded at all.",
+                        "p5": "Your answer is saved in your browser’s local storage for 12 months, so that we do not ask again on every visit. You can change it at any time with the “Cookie settings” link at the bottom of every page; if you withdraw consent, we stop Google Analytics and Plerdy and delete their cookies from your browser. The site does not use advertising cookies."
                     }
                 },
                 "s10": {
