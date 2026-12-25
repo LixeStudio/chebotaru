@@ -53,7 +53,8 @@
         "bottom": {
             "confidential-police": "Privacy Policy",
             "cookieSettings": "Cookie settings"
-        }
+        },
+        "navAriaLabel": "Site navigation"
     },
     "cookieConsent": {
         "title": "Cookie settings",
@@ -126,7 +127,8 @@
                     }
                 },
                 "btnToKnow": "Learn more",
-                "btnViewAll": "View All Works"
+                "btnViewAll": "View All Works",
+                "btnToKnowAriaLabel": "Learn more about the artist"
             },
             "blogSection": {
                 "blogBgText": "Blog",
@@ -507,7 +509,8 @@
                 },
                 "noFilteredResults": "No artworks found for the selected filters",
                 "noPictures": "There’s nothing here yet",
-                "unavailable": "The works are temporarily unavailable. Please try again in a few minutes."
+                "unavailable": "The works are temporarily unavailable. Please try again in a few minutes.",
+                "listTitle": "Paintings"
             }
         },
         "pictureDetails": {
@@ -544,7 +547,8 @@
                 },
                 "noFilteredResults": "No articles found for the selected filters",
                 "noPictures": "There’s nothing here yet",
-                "unavailable": "The articles are temporarily unavailable. Please try again in a few minutes."
+                "unavailable": "The articles are temporarily unavailable. Please try again in a few minutes.",
+                "listTitle": "Articles"
             }
         },
         "article": {

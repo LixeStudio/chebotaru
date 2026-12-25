@@ -33,11 +33,12 @@
           <div class="burger-content__panel">
             <div
               class="burger-content__languages"
-              role="navigation"
+              role="group"
               :aria-label="t('header.burger.content.languagesAriaLabel')"
             >
               <button
                 lang="uk"
+                :aria-pressed="(locale === 'uk').toString()"
                 :tabindex="isOpened ? 0 : -1"
                 :class="{ choosed: locale === 'uk' }"
                 @click="switchLanguage('uk')"
@@ -46,6 +47,7 @@
               </button>
               <button
                 lang="ru"
+                :aria-pressed="(locale === 'ru').toString()"
                 :tabindex="isOpened ? 0 : -1"
                 :class="{ choosed: locale === 'ru' }"
                 @click="switchLanguage('ru')"
@@ -54,6 +56,7 @@
               </button>
               <button
                 lang="en"
+                :aria-pressed="(locale === 'en').toString()"
                 :tabindex="isOpened ? 0 : -1"
                 :class="{ choosed: locale === 'en' }"
                 @click="switchLanguage('en')"

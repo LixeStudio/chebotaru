@@ -60,6 +60,7 @@
           :dropdown-id="'price'"
           :is-opened="isPriceDropdownOpened"
           @toggle="toggleDropdown('priceDropdown')"
+          @close="isPriceDropdownOpened = false"
         >
           <inputCheckbox
             id="priceLess300"
@@ -93,6 +94,7 @@
           :dropdown-id="'pictureSize'"
           :is-opened="isPictureSizeDropdownOpened"
           @toggle="toggleDropdown('pictureSize')"
+          @close="isPictureSizeDropdownOpened = false"
         >
           <inputCheckbox
             id="smallPictures"
@@ -135,6 +137,7 @@
           :dropdown-id="'sortBy'"
           :is-opened="isSortByDropdownOpened"
           @toggle="toggleDropdown('sortByDropdown')"
+          @close="isSortByDropdownOpened = false"
         >
           <p
             class="filters-catalog__dropdown-text"

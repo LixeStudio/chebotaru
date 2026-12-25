@@ -13,7 +13,7 @@
           :aria-label="t('popup.btnCloseAriaLabel')"
           @click="emit('togglePopup', 'close')"
         >
-          <NuxtImg src="/images/icons/x-close.svg" width="24" height="24" />
+          <NuxtImg src="/images/icons/x-close.svg" width="24" height="24" alt="" />
         </button>
         <h2 id="popup-title" class="contacts-popup__title">
           {{ t("popup.title") }}

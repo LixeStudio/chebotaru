@@ -1,6 +1,10 @@
 <template>
-  <section class="blog">
+  <section class="blog" aria-labelledby="blog-list-title">
     <div class="blog__container">
+      <!-- the section title for screen readers and outline: article cards are h3, so the level goes h1 → h2 → h3 -->
+      <h2 id="blog-list-title" class="visually-hidden">
+        {{ t("pages.blog.blogSection.listTitle") }}
+      </h2>
       <BlogFiltersMenu :filters="filters" />
       <div
         v-if="state === 'list'"

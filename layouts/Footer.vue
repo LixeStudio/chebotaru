@@ -15,7 +15,7 @@
           decoding="async"
         />
       </NuxtLink>
-      <nav class="footer__nav" aria-label="Основная навигация сайта">
+      <nav class="footer__nav" :aria-label="t('footer.navAriaLabel')">
         <ul class="footer__links links-footer">
           <li class="links-footer__column">
             <div class="links-footer__mail">

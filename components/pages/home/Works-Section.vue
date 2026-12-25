@@ -31,6 +31,7 @@
         <NuxtLink
           :to="localePath('/about-artist')"
           class="works__btn-toknow btn-circle"
+          :aria-label="t('pages.home.worksSection.btnToKnowAriaLabel')"
         >
           {{ t("pages.home.worksSection.btnToKnow") }}
         </NuxtLink>

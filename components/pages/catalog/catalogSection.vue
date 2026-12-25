@@ -1,10 +1,21 @@
 <template>
-  <section class="catalog">
+  <section class="catalog" aria-labelledby="catalog-list-title">
     <div class="catalog__container">
-      <div class="catalog__filters filters-catalog">
+      <!-- the section title for screen readers and outline: cards are h3, so the level goes h1 → h2 → h3 -->
+      <h2 id="catalog-list-title" class="visually-hidden">
+        {{ t("pages.catalog.catalogSection.listTitle") }}
+      </h2>
+      <div
+        ref="filtersRef"
+        class="catalog__filters filters-catalog"
+        @keydown.esc="closeOnEscape"
+      >
         <button
-          @click="toggleFitlerMenu"
+          ref="filterBtnRef"
+          type="button"
           class="filters-catalog__filter-btn filter-btn"
+          :aria-expanded="ifFilterMenuOpened.toString()"
+          @click="toggleFitlerMenu"
         >
           {{ t("pages.catalog.catalogSection.filterBtn") }}
         </button>
@@ -62,6 +73,7 @@ import GalleryItem from "@/components/GalleryItem.vue";
 import FiltersMenu from "@/components/filtersMenu.vue";
 import { listState } from "@/composables/listState";
 import { useListEntrance, vReveal } from "@/composables/reveal";
+import { useOutsideClick } from "@/composables/useOutsideClick";
 const props = defineProps({
   filters: {
     type: Object,
@@ -108,6 +120,20 @@ const ifFilterMenuOpened = ref(false);
 
 const toggleFitlerMenu = () => {
   ifFilterMenuOpened.value = !ifFilterMenuOpened.value;
+};
+
+// The panel also closes on a click outside of it and on Esc; the chosen filters stay applied
+const filtersRef = ref(null);
+const filterBtnRef = ref(null);
+useOutsideClick(
+  filtersRef,
+  () => ifFilterMenuOpened.value,
+  () => (ifFilterMenuOpened.value = false)
+);
+const closeOnEscape = () => {
+  if (!ifFilterMenuOpened.value) return;
+  ifFilterMenuOpened.value = false;
+  filterBtnRef.value?.focus();
 };
 
 const { t } = useI18n();

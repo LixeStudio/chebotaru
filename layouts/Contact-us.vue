@@ -15,9 +15,10 @@
       </h2>
       <div class="contact-us__wrapper">
         <div class="contact-us__content">
-          <h3 class="contact-us__pretitle">
+          <!-- h3 under the section title; h2 where the section is shown without it (contacts page), so levels do not skip -->
+          <component :is="showTitle ? 'h3' : 'h2'" class="contact-us__pretitle">
             {{ t("contactUs.pretitle") }}
-          </h3>
+          </component>
           <p class="contact-us__text">
             {{ t("contactUs.text") }}
           </p>
@@ -35,7 +36,6 @@
               :placeholder="t('contactUs.form.inputPlaceholder')"
               autocomplete="email"
               required
-              aria-label="Email address"
             />
             <!-- honeypot: hidden from people and screen readers, bots fill it; the CMS then stores nothing -->
             <input
@@ -47,14 +47,17 @@
               autocomplete="off"
               aria-hidden="true"
             />
-            <p
-              v-if="alert"
-              :key="alert.message"
-              class="contact-us__alert"
-              :class="{ error: alert.type === 'error' }"
-            >
-              {{ alert.message }}
-            </p>
+            <!-- live region: always in the page, so that screen readers announce the message put into it -->
+            <div role="status" aria-live="polite" aria-atomic="true">
+              <p
+                v-if="alert"
+                :key="alert.message"
+                class="contact-us__alert"
+                :class="{ error: alert.type === 'error' }"
+              >
+                {{ alert.message }}
+              </p>
+            </div>
             <button
               type="submit"
               class="contact-us__subscribe btn-circle"
