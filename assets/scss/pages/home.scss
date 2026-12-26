@@ -9,6 +9,8 @@
     min-height: 37.5rem;
     height: 100vh;
     max-height: 75rem;
+    // the video's first frame (blurred) until the clip fades in over it; cover + center crops it like the video
+    background: #000 url("/videos/preview-poster-v3.webp") center / cover no-repeat;
     &__video {
       position: absolute;
       top: 0;
@@ -20,7 +22,14 @@
 
       object-fit: cover;
       pointer-events: none;
-      background-color: #000;
+      opacity: 0;
+      transition: opacity 0.8s ease-out;
+      &--shown {
+        opacity: 1;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
     &__container {
       z-index: 2;
