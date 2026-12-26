@@ -29,25 +29,25 @@
       loop
       playsinline
       disablepictureinpicture
-      poster="/videos/preview-poster.webp"
+      poster="/videos/preview-poster-v2.webp"
       aria-hidden="true"
       class="preview__video"
     >
       <source
         media="(max-width: 767px)"
-        src="/videos/preview-video-720-av1.mp4"
+        src="/videos/preview-video-720-av1-v2.mp4"
         type='video/mp4; codecs="av01.0.05M.10"'
       />
       <source
         media="(max-width: 767px)"
-        src="/videos/preview-video-720.mp4"
+        src="/videos/preview-video-720-v2.mp4"
         type="video/mp4"
       />
       <source
-        src="/videos/preview-video-av1.mp4"
+        src="/videos/preview-video-av1-v2.mp4"
         type='video/mp4; codecs="av01.0.08M.10"'
       />
-      <source src="/videos/preview-video.mp4" type="video/mp4" />
+      <source src="/videos/preview-video-v2.mp4" type="video/mp4" />
       {{ t("pages.home.previewSection.noVideoText") }}
     </video>
   </section>
@@ -65,7 +65,7 @@ const startVideo = () => {
   ).matches;
   const saveData = navigator.connection?.saveData === true;
   if (reducedMotion || saveData) {
-    // the clip starts on black frames: show a still from it instead of a black hero
+    // no motion: show a still from the clip instead of its first frame
     video.poster = "/videos/preview-still.webp";
     return;
   }
