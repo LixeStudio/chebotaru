@@ -18,8 +18,10 @@
     <!--
       Playback starts from script after hydration (not the autoplay attribute) so the video does not
       compete with the first render, and is skipped for prefers-reduced-motion and Save-Data.
-      Phones get a 720p copy of the same clip; the poster is its first frame, small and blurred (it is fetched
-      at high priority and would otherwise delay the LCP logo), sharpened by the video once it plays.
+      Phones get a 720p copy of the same clip. The poster (its first frame, small and blurred so it does not
+      delay the LCP logo) is the section's background, not the video's poster: the video stays transparent
+      and fades in over it once its first real frame is drawn, so the blur dissolves into the sharp clip
+      instead of being swapped for it in one frame.
       AV1 sources ship first (smaller); H.264 follows as a fallback for Safari / older browsers.
       The codecs=… in type lets the browser skip AV1 without downloading it.
     -->
@@ -30,9 +32,9 @@
       loop
       playsinline
       disablepictureinpicture
-      poster="/videos/preview-poster-v3.webp"
       aria-hidden="true"
       class="preview__video"
+      :class="{ 'preview__video--shown': shown }"
     >
       <source
         media="(max-width: 767px)"
@@ -57,6 +59,21 @@
 <script setup>
 const { t } = useI18n();
 const videoRef = ref(null);
+const shown = ref(false);
+
+// reveal the video only after a frame of it is on screen, so the fade starts from real footage
+const revealOnFirstFrame = (video) => {
+  if (typeof video.requestVideoFrameCallback === "function") {
+    video.requestVideoFrameCallback(() => (shown.value = true));
+  } else {
+    video.addEventListener("playing", () => (shown.value = true), { once: true });
+  }
+};
+
+const showStill = (video) => {
+  video.poster = "/videos/preview-still.webp";
+  shown.value = true;
+};
 
 const startVideo = () => {
   const video = videoRef.value;
@@ -67,13 +84,12 @@ const startVideo = () => {
   const saveData = navigator.connection?.saveData === true;
   if (reducedMotion || saveData) {
     // no motion: show a still from the clip instead of its first frame
-    video.poster = "/videos/preview-still.webp";
+    showStill(video);
     return;
   }
   video.muted = true;
-  video.play().catch(() => {
-    video.poster = "/videos/preview-still.webp";
-  });
+  revealOnFirstFrame(video);
+  video.play().catch(() => showStill(video));
 };
 
 onMounted(startVideo);
