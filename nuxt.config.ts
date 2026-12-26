@@ -5,6 +5,10 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-05-15',
   ssr: true,
   devtools: { enabled: true },
+  // No app manifest (/_nuxt/builds/meta/<buildId>.json): a page opened before a deploy, or restored
+  // from the browser cache, requested the previous build's manifest, got 404 and showed the error
+  // page. The site has no prerendered pages and no client-side route rules that would need it.
+  experimental: { appManifest: false },
   css: ['@/assets/scss/main.scss'],
   modules: ['@nuxt/fonts', '@nuxt/image', '@nuxt/eslint', '@nuxtjs/i18n', '@nuxtjs/sitemap', 'nuxt-gtag'],
   // GA4 (G-…): ID from NUXT_PUBLIC_GTAG_ID. Script is not injected on boot — plugins/gtag.client.ts
