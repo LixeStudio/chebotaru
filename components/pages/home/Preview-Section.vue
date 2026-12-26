@@ -18,7 +18,8 @@
     <!--
       Playback starts from script after hydration (not the autoplay attribute) so the video does not
       compete with the first render, and is skipped for prefers-reduced-motion and Save-Data.
-      Phones get a 720p copy of the same clip; the poster is its first frame.
+      Phones get a 720p copy of the same clip; the poster is its first frame, small and blurred (it is fetched
+      at high priority and would otherwise delay the LCP logo), sharpened by the video once it plays.
       AV1 sources ship first (smaller); H.264 follows as a fallback for Safari / older browsers.
       The codecs=… in type lets the browser skip AV1 without downloading it.
     -->
@@ -29,25 +30,25 @@
       loop
       playsinline
       disablepictureinpicture
-      poster="/videos/preview-poster-v2.webp"
+      poster="/videos/preview-poster-v3.webp"
       aria-hidden="true"
       class="preview__video"
     >
       <source
         media="(max-width: 767px)"
-        src="/videos/preview-video-720-av1-v2.mp4"
+        src="/videos/preview-video-720-av1-v3.mp4"
         type='video/mp4; codecs="av01.0.05M.10"'
       />
       <source
         media="(max-width: 767px)"
-        src="/videos/preview-video-720-v2.mp4"
+        src="/videos/preview-video-720-v3.mp4"
         type="video/mp4"
       />
       <source
-        src="/videos/preview-video-av1-v2.mp4"
+        src="/videos/preview-video-av1-v3.mp4"
         type='video/mp4; codecs="av01.0.08M.10"'
       />
-      <source src="/videos/preview-video-v2.mp4" type="video/mp4" />
+      <source src="/videos/preview-video-v3.mp4" type="video/mp4" />
       {{ t("pages.home.previewSection.noVideoText") }}
     </video>
   </section>
